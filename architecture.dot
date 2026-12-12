@@ -1,0 +1,18 @@
+digraph Architecture {
+ graph [rankdir=TB, bgcolor="white", pad="0.35", nodesep="0.55", ranksep="0.7", fontname="DejaVu Sans", label="STUDYTRACK  |  Three-tier architecture", labelloc=t, fontsize=23, fontcolor="#18354a"];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=13, margin="0.22,0.14", color="#8fa9b8", fillcolor="#eef5f8", fontcolor="#18354a"];
+ edge [fontname="DejaVu Sans", fontsize=11, color="#4b6878", fontcolor="#314f61", arrowsize=.8];
+ student [label="STUDENT\nInput: task details, actions\nOutput: task list and status", fillcolor="#f2f4f6"];
+ ui [label="1  |  PRESENTATION LAYER\nHTML + CSS + JavaScript\nInput: form fields, JSON responses\nOutput: HTTP requests, rendered dashboard", fillcolor="#e3f4f1"];
+ api [label="2  |  APPLICATION LAYER\nPython HTTP API + task service\nInput: HTTP / JSON requests\nOutput: validated operations, JSON / status codes", fillcolor="#e6eefb"];
+ db [label="3  |  DATA LAYER\nRepository + SQLite\nInput: parameterized SQL\nOutput: stored task records / write results", shape=cylinder, fillcolor="#f6f0df"];
+ risk [label="KEY DEPENDENCY / RISK\nDatabase must be writable; disk failure or locks\nmay prevent saves. Use transactions, backups\nand clear retry errors.", shape=note, fillcolor="#fff0e9", color="#ba7154", fontsize=11];
+ student -> ui [label=" Enter task / select action "];
+ ui -> student [label=" Dashboard / feedback "];
+ ui -> api [label=" GET / POST / PATCH / DELETE\n JSON payload when applicable "];
+ api -> ui [label=" JSON task data / HTTP status "];
+ api -> db [label=" SELECT / INSERT / UPDATE / DELETE "];
+ db -> api [label=" Records / success or error "];
+ {rank=same; db; risk;}
+ db -> risk [style=dashed, arrowhead=none, label=" dependency ", color="#ba7154"];
+}
